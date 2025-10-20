@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كشري المجنون</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, rgba(247,166,51,0.6), rgba(94,23,74,0.7));
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* اللوجو */
+    .logo-bg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 70vw; /* حجم اللوجو على حسب الشاشة */
+      max-width: 550px;
+      opacity: 0.15; /* شفافية ناعمة */
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.2);
+      backdrop-filter: blur(2px);
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      padding: 24px;
+      max-width: 600px;
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(40px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      margin-bottom: 8px;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 24px;
+      color: #fff9;
+    }
+
+    .links {
+      display: grid;
+      gap: 14px;
+      animation: fadeButtons 1.2s ease;
+      animation-delay: 0.3s;
+      animation-fill-mode: both;
+    }
+
+    @keyframes fadeButtons {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-radius: 14px;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      background: white;
+      color: #5e174a;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    }
+
+    .btn--menu { background: #f7a633; color: #fff; }
+    .btn--order { background: #5e174a; color: #fff; }
+
+    .follow {
+      margin-top: 30px;
+    }
+
+    .follow h2 {
+      font-size: 1.4rem;
+      color: #fff;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .social {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.2rem;
+    }
+
+    .social a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.1);
+      padding: 10px 16px;
+      border-radius: 10px;
+      color: white;
+      text-decoration: none;
+      transition: 0.3s;
+      width: fit-content;
+    }
+
+    .social a:hover {
+      background: rgba(247,166,51,0.9);
+      transform: scale(1.05);
+    }
+
+    .map {
+      margin-top: 28px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    }
+
+    iframe {
+      width: 100%;
+      height: 200px;
+      border: 0;
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 0.9rem;
+      color: #fff8;
+    }
+
+    /* نافذة المنيو */
+    .menu-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .menu-modal.active { display: flex; }
+
+    .menu-image {
+      width: 90%;
+      max-width: 420px;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.5);
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .menu-image.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .menu-controls {
+      margin-top: 14px;
+      display: flex;
+      gap: 16px;
+    }
+
+    .menu-btn {
+      background: #f7a633;
+      border: none;
+      color: white;
+      font-size: 1.1rem;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .menu-btn:hover {
+      background: #5e174a;
+    }
+  </style>
+
+  <script src="https://kit.fontawesome.com/a2d9b6e8e3.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <img src="./ChatGPT Image Oct 12, 2025, 04_22_09 AM.png   " alt="لوجو كشري المجنون" class="logo-bg">
+
+  <div class="container">
+    <h1>كشري المجنون</h1>
+    <p>الطعـم اللي يخليك تقول: "أنا اتجنّـنت!" 😋</p>
+
+
+    <div class="links">
+  <div class="btn btn--menu" id="openMenu">
+    <i class="fa-solid fa-utensils"></i> تصفح المنيو
+  </div>
+
+  <!-- زر الطلب عبر ماسنجر -->
+  <a href="https://m.me/kosharymagnoon" target="_blank" class="btn btn--order">
+    <i class="fa-brands fa-facebook-messenger"></i> اطلب عبر ماسنجر
+  </a>
+
+  <!-- زر الطلب عبر واتساب -->
+  <a href="https://wa.me/201234567890" target="_blank" class="btn btn--order" style="background:#25D366;">
+    <i class="fa-brands fa-whatsapp"></i> اطلب عبر واتساب
+  </a>
+</div>
+
+
+    <div class="follow">
+      <h2>تابعنا هنا</h2>
+      <div class="social">
+        <a href="https://www.facebook.com/share/1Aa4rFwXAp/" target="_blank"><i class="fa-brands fa-facebook"></i> فيسبوك</a>
+        <a href="https://www.instagram.com/koshry.elmagnon?igsh=MTFjMnByY3JkMHhvZw==" target="_blank"><i class="fa-brands fa-instagram"></i> انستجرام</a>
+        <a href="https://www.tiktok.com/@koshry.elmagnon?_t=ZS-90em9Ta29fc&_r=1" target="_blank"><i class="fa-brands fa-tiktok"></i> تيك توك</a>
+      </div>
+    </div>
+
+    <div class="map">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3450.781463219511!2d31.243021!3d30.044420!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145840c59b5d29b3%3A0x84e07052b69c9b2a!2z2KfZhNmF2YLYp9mG2Kk!5e0!3m2!1sar!2seg!4v1697036585937!5m2!1sar!2seg"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+    <footer> 2025 Karim Shawky - ©All rights reserved </footer>
+  </div>
+
+  <!-- نافذة المنيو -->
+  <div class="menu-modal" id="menuModal">
+    <img src="menu1.jpg" alt="منيو كشري المجنون" class="menu-image" id="menuImage">
+    <div class="menu-controls">
+      <button class="menu-btn" id="prevBtn">السابق</button>
+      <button class="menu-btn" id="nextBtn">التالي</button>
+      <button class="menu-btn" id="closeMenu">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    const openMenu = document.getElementById('openMenu');
+    const menuModal = document.getElementById('menuModal');
+    const closeMenu = document.getElementById('closeMenu');
+    const menuImage = document.getElementById('menuImage');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+
+    const images = ['1.png', '2.png'];
+    let current = 0;
+
+    function showImage() {
+      menuImage.classList.remove('show');
+      setTimeout(() => {
+        menuImage.src = images[current];
+        menuImage.classList.add('show');
+      }, 200);
+    }
+
+    openMenu.addEventListener('click', () => {
+      menuModal.classList.add('active');
+      showImage();
+    });
+
+    closeMenu.addEventListener('click', () => {
+      menuModal.classList.remove('active');
+    });
+
+    nextBtn.addEventListener('click', () => {
+      current = (current + 1) % images.length;
+      showImage();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      current = (current - 1 + images.length) % images.length;
+      showImage();
+    });
+  </script>
+</body>
+</html>
